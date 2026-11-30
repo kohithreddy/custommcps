@@ -8,7 +8,14 @@ instructions, and client configuration.
 
 | Server | Purpose | Transport | Setup |
 | --- | --- | --- | --- |
-| [MDPMCP](MDPMCP/README.md) | Read-only access to Azure Managed DevOps Pools provisioning logs in Blob Storage | Local stdio | [Installation and guided setup](MDPMCP/README.md#install-and-run-guided-setup-powershell) |
+| [MDPMCP](Managed%20DevOps%20Pool%20MCP/README.md) | Read-only access to Azure Managed DevOps Pools provisioning logs in Blob Storage | Local stdio | [Installation and guided setup](Managed%20DevOps%20Pool%20MCP/README.md#install-and-run-guided-setup-powershell) |
+
+## MDPMCP preview
+
+Simulated walkthrough with fictional data, not a live recording or actual client
+screenshot. [See both setup and tool-usage GIFs and still images](Managed%20DevOps%20Pool%20MCP/README.md#visual-walkthroughs).
+
+![Simulated MDPMCP workflow: check access, browse folders, inspect metadata, and read a bounded provisioning log chunk.](Managed%20DevOps%20Pool%20MCP/assets/mdpmcp-usage.gif)
 
 ## Repository layout
 

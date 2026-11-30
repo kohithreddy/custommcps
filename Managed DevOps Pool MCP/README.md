@@ -7,6 +7,42 @@ computer. No web server, hosting, tunnel, database, or log cache is required.
 This repository contains the MCP interface, not the separately running Flask
 log-viewer website. Both read the same live Azure source. The website is unchanged.
 
+## Visual walkthroughs
+
+These GIFs and images are **illustrative mockups with fictional data**, not live
+recordings or actual client screenshots. They show the setup and read-only tool
+workflow; your MCP client's layout, progress display, and responses can differ.
+MDPMCP itself has no dashboard. No Azure requests were made to create these previews.
+
+### Guided local setup
+
+Select your tenant, subscription, and storage account, validate the existing
+container, then launch MDPMCP through your MCP client.
+
+![Animated simulated MDPMCP setup: select tenant, subscription, and storage, then start the local MCP client.](assets/mdpmcp-setup.gif)
+
+<details>
+<summary>View the setup illustration without animation</summary>
+
+![Illustrative terminal view of MDPMCP guided setup using fictional Azure selections.](assets/mdpmcp-setup.png)
+
+</details>
+
+### Browse and read a provisioning log
+
+Check connection access, browse exact returned folder names, inspect the selected
+file's metadata, then request a small ETag-conditioned log chunk. The assistant
+interprets the returned evidence; MDPMCP does not execute scripts or repair resources.
+
+![Animated simulated MDPMCP usage: check connection, list folders, inspect metadata, read a bounded log chunk, and interpret fictional evidence.](assets/mdpmcp-usage.gif)
+
+<details>
+<summary>View the tool illustration without animation</summary>
+
+![Illustrative MCP client view showing the four MDPMCP tools and fictional provisioning log results.](assets/mdpmcp-usage.png)
+
+</details>
+
 ## Tools
 
 | Tool | Purpose |
@@ -39,7 +75,7 @@ GitHub and Azure authentication are separate.
 
 ```powershell
 git clone https://github.com/kohithreddy/custommcps.git
-Set-Location custommcps\MDPMCP
+Set-Location 'custommcps\Managed DevOps Pool MCP'
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m MDPMCP.setup
@@ -116,10 +152,10 @@ It is independent of the workspace and contains no credentials or log contents.
 ## Connect VS Code
 
 The checked-in [VS Code configuration](.vscode/mcp.json) assumes you open this
-repository as your workspace and install into its `.venv` on Windows.
+server folder as your workspace and install into its `.venv` on Windows.
 
 1. Install the project and complete guided setup using the commands above.
-2. Open the repository in VS Code.
+2. Open the `Managed DevOps Pool MCP` folder in VS Code.
 3. Run **MCP: List Servers**, select **MDPMCP**, and start it.
 4. Review and accept any server trust prompt.
 5. Enable its tools in the agent's tool picker.
@@ -295,7 +331,7 @@ This folder contains the server source, isolated tests, package metadata, and
 portable VS Code configuration. Test resource names and UUIDs are synthetic
 fixtures; runtime Azure resources are selected by each user through setup.
 Virtual environments, saved setup configuration, log captures, and credentials
-are not included. Open this `MDPMCP` folder as the VS Code workspace so its
+are not included. Open this `Managed DevOps Pool MCP` folder as the VS Code workspace so its
 `.vscode/mcp.json` resolves the local interpreter correctly.
 
 ### Licensing
