@@ -1,5 +1,7 @@
 # Custom MCP Servers
 
+[![MDPMCP tests](https://github.com/kohithreddy/custommcps/actions/workflows/mdpmcp-tests.yml/badge.svg)](https://github.com/kohithreddy/custommcps/actions/workflows/mdpmcp-tests.yml)
+
 A collection of custom Model Context Protocol (MCP) servers for AI agents and
 assistants. Each server has its own source code, tool descriptions, installation
 instructions, and client configuration.
@@ -27,6 +29,16 @@ MDPMCP exposes `check_storage_connection`, `list_directory`, `get_blob_metadata`
 and `read_text_blob`. Users install and run it locally with their own Azure
 identity. This repository shares source code, not a hosted MCP endpoint, Azure
 credentials, or access to provisioning logs.
+
+## Automated checks
+
+[MDPMCP tests](https://github.com/kohithreddy/custommcps/actions/workflows/mdpmcp-tests.yml)
+runs Python 3.12 syntax checks and isolated unit tests on standard GitHub-hosted
+Linux and Windows runners. It runs when the MCP source or workflow changes on
+`main` or in a pull request targeting `main`, and can also be started manually.
+Tests use mocks and a loopback-only fixture; no Azure sign-in or secrets are required.
+The workflow uses no artifact uploads or dependency caches. Standard hosted-runner
+compute is free while this repository is public.
 
 ## Licensing
 
